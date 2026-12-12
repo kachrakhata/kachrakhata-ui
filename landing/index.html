@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KachraKhata landing page</title>
+<meta name="claude:search" content="A landing page for a waste collection agency software idea, in English with a Hindi switch, showing a sample app screen, problem lines, five modules, pricing with a founding offer and an early-access sign-up form. Green, yellow and off-white colours, like a startup product page or pre-launch waitlist.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%230a3d24%22/%3E%3Cpath%20d%3D%22M14%2050C14%2028%2028%2014%2050%2014C50%2036%2036%2050%2014%2050Z%22%20fill%3D%22%23f6c90e%22/%3E%3Cpath%20d%3D%22M17%2047L44%2020M25%2039H35M31%2033H41%22%20fill%3D%22none%22%20stroke%3D%22%230a3d24%22%20stroke-width%3D%223.3%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf9f1,#0c1d14);--ink:light-dark(#13251b,#eef3ec);--mute:light-dark(#4d5f53,#b4c6b9);
+--card:light-dark(#ffffff,#132b1e);--line:light-dark(#e2e6d8,#24402f);--soft:light-dark(#f1f4e8,#173424);
+--deep:#0a3d24;--green:#0e6b3c;--leaf:#3fae6a;--yel:#f6c90e;--cream:#fbf9f1;--red:#d9532b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text","Mukta",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display","Mukta",system-ui,sans-serif;font-weight:800;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5.2vw,52px)}
+h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:14px}
+h3{font-size:19px;line-height:1.25}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:var(--cream)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.logo{font:800 20px "Red Hat Display",sans-serif;display:flex;align-items:center;gap:8px}
+.mk{width:34px;height:34px;flex:none}.wm b{color:var(--yel);font-weight:800}
+.navr{display:flex;gap:10px;align-items:center}
+.lang{display:flex;border:1px solid #2f6b4b;border-radius:10px;overflow:hidden}
+.lang button{min-height:40px;min-width:44px;padding:0 12px;background:transparent;color:var(--cream);border:0;font:600 15px "Red Hat Text","Mukta",sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--yel);color:var(--deep)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:10px;background:var(--yel);color:var(--deep);font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.hero{background:var(--deep);color:var(--cream);padding:44px 0 60px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+.lead{font-size:18px;color:#cfe0d4;margin:18px 0 26px;max-width:34em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.offer{font-size:15px;color:#cfe0d4}
+.offer b{color:var(--yel)}
+.phone{background:#fff;color:#13251b;border-radius:24px;padding:18px;box-shadow:0 30px 60px -30px #000;border:6px solid #0f4a2d}
+.phone .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}
+.phone .top span{color:#4d5f53;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.stat{background:#f1f4e8;border-radius:12px;padding:10px}
+.stat b{display:block;font:800 22px "Red Hat Display",sans-serif;color:var(--green)}
+.stat small{color:#4d5f53;font-size:13px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-top:1px solid #e2e6d8}
+.row .w{font-weight:700}
+.row .m{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:13px;padding:1px 8px;border-radius:99px;background:#f1f4e8;color:#4d5f53}
+.tag.ok{background:#d6f0dd;color:#0a3d24}
+.tag.due{background:#fde3d8;color:#8a2a10}
+.bar{grid-column:1/-1;height:8px;border-radius:9px;background:#f1f4e8;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:72%;background:linear-gradient(90deg,var(--leaf),var(--yel))}
+.sample{font-size:13px;color:#4d5f53;margin-top:10px}
+section{padding:56px 0}
+.band{background:var(--yel);color:#13251b}
+.probs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:8px}
+.prob{border-top:4px solid var(--deep);padding-top:14px}
+.prob p{margin-top:8px}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:10px}
+.mod{background:var(--card);border-radius:16px;padding:20px;border:1px solid var(--line)}
+.mod svg{width:40px;height:40px;margin-bottom:12px}
+.mod p{color:var(--mute);margin-top:8px}
+.rule{background:var(--green);color:var(--cream)}
+.rule .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;align-items:center}
+.big{font:800 clamp(40px,7vw,72px)/1 "Red Hat Display","Mukta",sans-serif;color:var(--yel)}
+.rule p{color:#dbeadf}
+.rule p+p{margin-top:10px}
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:10px}
+.price{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.price.hot{background:var(--yel);color:#13251b;border-color:var(--yel)}
+.price .amt{font:800 40px/1 "Red Hat Display",sans-serif}
+.price .amt small{font-size:16px;font-weight:500}
+.price ul{margin:6px 0 0;padding-left:18px}
+.price .lbl{font-weight:700;font-size:14px;color:var(--green)}
+.price.hot .lbl{color:var(--deep)}
+.formband{background:var(--deep);color:var(--cream)}
+.formband .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:36px;align-items:start}
+.formband .intro p{margin-top:10px;color:#cfe0d4}
+form,.done{background:var(--bg);color:var(--ink);border-radius:18px;padding:22px}
+form{display:grid;gap:16px}
+label,legend{font-weight:700;font-size:15px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+input[type=text],input[type=tel],input[type=number],select{width:100%;min-height:46px;font:16px "Red Hat Text","Mukta",sans-serif;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;margin-top:6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;min-height:32px}
+.chk input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--green);flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{font-weight:500;display:flex;align-items:center;gap:8px;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
+.chips input{accent-color:var(--green);width:18px;height:18px;margin:0}
+.err{color:var(--red);font-size:14px;min-height:1em}
+.done{display:none}
+.done h3{margin-bottom:8px}
+.done a{color:var(--green);font-weight:700}
+.fine{font-size:13px;color:var(--mute)}
+footer{padding:28px 0 40px;color:var(--mute);font-size:14px}footer .wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.fmk{width:22px;height:22px}
+@media(max-width:860px){.hero .wrap,.rule .wrap,.formband .wrap{grid-template-columns:minmax(0,1fr)}.probs,.prices{grid-template-columns:minmax(0,1fr)}.hero{padding-top:28px}}
+@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}.navcta{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><div class="logo"><svg class="mk" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#f6c90e"/><path d="M14 50C14 28 28 14 50 14C50 36 36 50 14 50Z" fill="#0a3d24"/><path d="M17 47L44 20M25 39H35M31 33H41" fill="none" stroke="#f6c90e" stroke-width="3.3" stroke-linecap="round"/></svg><span class="wm"><span>Kachra</span><b>Khata</b></span></div>
+<div class="navr"><div class="lang" role="group" aria-label="Language"><button type="button" id="l-en" aria-pressed="true">EN</button><button type="button" id="l-hi" aria-pressed="false">हिं</button></div><a class="btn navcta" href="#join" data-k="navCta">Founding offer</a></div></div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <h1 data-k="h1">Run your waste collection business from one app.</h1>
+    <p class="lead" data-k="lead"></p>
+    <div class="ctas"><a class="btn" href="#join" data-k="cta"></a><span class="offer" data-k="offer" data-h="1"></span></div>
+  </div>
+  <div class="phone" aria-label="Sample app screen">
+    <div class="top"><h3 data-k="today"></h3><span data-k="route"></span></div>
+    <div class="stats" id="stats"></div>
+    <div id="pick"></div>
+    <div class="row"><span data-k="bills"></span><span class="w">₹2,84,500</span><div class="bar"><i></i></div></div>
+    <p class="sample" data-k="sample"></p>
+  </div>
+</div></header>
+
+<section class="band"><div class="wrap"><h2 data-k="probH"></h2><div class="probs" id="probs"></div></div></section>
+
+<section><div class="wrap"><h2 data-k="modH"></h2><div class="mods" id="mods"></div></div></section>
+
+<section class="rule"><div class="wrap">
+  <div class="big" data-k="ruleDate"></div>
+  <div><h2 data-k="ruleH"></h2><p data-k="rule1"></p><p data-k="rule2"></p></div>
+</div></section>
+
+<section><div class="wrap"><h2 data-k="priceH"></h2><div class="prices" id="prices"></div></div></section>
+
+<section class="formband" id="join"><div class="wrap">
+  <div class="intro"><h2 data-k="formH"></h2><p data-k="formP"></p><p data-k="formP2"></p></div>
+  <div>
+  <form id="f" novalidate>
+    <div class="two">
+      <div><label for="name" data-k="fName"></label><input id="name" type="text" autocomplete="name"></div>
+      <div><label for="phone" data-k="fPhone"></label><input id="phone" type="tel" inputmode="numeric" autocomplete="tel"></div>
+    </div>
+    <div><label for="biz" data-k="fBiz"></label><select id="biz"></select></div>
+    <div class="two">
+      <div><label for="clients" data-k="fClients"></label><input id="clients" type="number" min="0" inputmode="numeric"></div>
+      <div><label for="staff" data-k="fStaff"></label><input id="staff" type="number" min="0" inputmode="numeric"></div>
+    </div>
+    <fieldset><legend data-k="fMods"></legend><div class="chips" id="modpick"></div></fieldset>
+    <fieldset><legend data-k="fIntr"></legend><div class="chips" id="intr"></div></fieldset>
+    <label class="chk"><input id="ok" type="checkbox"><span data-k="fOk"></span></label>
+    <p class="err" id="err" aria-live="polite"></p>
+    <button class="btn" type="submit" data-k="cta"></button>
+    <p class="fine" data-k="fine"></p>
+  </form>
+  <div class="done" id="done" aria-live="polite"><h3 data-k="doneH"></h3><p id="donemsg"></p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><svg class="fmk" aria-hidden="true" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0a3d24"/><path d="M14 50C14 28 28 14 50 14C50 36 36 50 14 50Z" fill="#f6c90e"/><path d="M17 47L44 20M25 39H35M31 33H41" fill="none" stroke="#0a3d24" stroke-width="3.3" stroke-linecap="round"/></svg><span class="brand">KachraKhata</span> · <span data-k="foot"></span></div></footer>
+
+<script>
+{
+/* Change the name, WhatsApp number and form address here */
+const CONFIG = {
+  brand: "KachraKhata",
+  whatsapp: "919716268424",   /* country code + number, no +. Empty = form is a preview only. */
+  endpoint: ""    /* paste the Google Apps Script web app URL here, so each sign-up is saved to the KachraKhata leads sheet */
+};
+
+const T = {
+en: {
+  navCta:"Founding offer", h1:"Run your waste collection business from one app.",
+  lead:"Pickup records, GST invoices, staff attendance and payroll, and your daily accounts. Built for waste collection agencies, all on your phone.",
+  cta:"Get early access", offer:"First 10 agencies: <b>₹999/month</b>, locked for 12 months",
+  today:"Today's pickups", route:"Sector 62 route", stats:["pickups","collected","staff present"],
+  pick:[["Green Valley Society","Done","Photo + weight"],["Hotel Sunrise","Done","Wet & dry separated"],["Metro Mall","Pending","Pickup due"]],
+  bills:"Invoices this month", sample:"Sample screen, not real data",
+  probH:"Three headaches, every day",
+  probs:[["Where's the proof?","Clients now ask for photo and weight proof of every pickup, not just a register entry."],["Month-end billing","Making 50 invoices by hand or in Excel, then chasing every payment."],["Staff records","Who came, who didn't and what each worker is owed, all in separate registers."]],
+  modH:"One app, five jobs",
+  mods:[["Pickup log","Photo, weight, time and wet/dry split for every pickup. Drivers log it from their phone."],["GST invoicing","Monthly invoices for every client, sent on WhatsApp, with payment tracking."],["Attendance & payroll","Mark attendance on the phone and get the salary sheet ready at month end."],["Accounts","Money in, money out, diesel and expenses in one place."],["Client compliance report","A monthly waste report for your bulk waste generator clients, in one click."]],
+  ruleDate:"1 April 2026", ruleH:"New solid waste rules are in force",
+  rule1:"Under the Solid Waste Management Rules 2026, large housing societies, hotels, malls and offices are bulk waste generators. They must work only with registered agencies and keep records of their waste.",
+  rule2:"So your clients will ask for proof of every pickup. With {b}, you can send each client a monthly report in one click.",
+  priceH:"Simple pricing, no setup fee", per:"/month",
+  prices:[["Founding offer","₹999","First 10 agencies, price locked for 12 months",["All five modules","We help you set up","Your feedback shapes the product"]],["Starter","₹1,499","Up to 25 workers and 100 clients",["All five modules","Invoices on WhatsApp","Phone and web"]],["Growth","₹1,999","For larger operations",["Everything in Starter","More workers and clients","Multiple routes and supervisors"]]],
+  formH:"Join early access", formP:"We're building this app with our first 10 agencies. After you sign up, we'll message you on WhatsApp to set up a 15-minute call.", formP2:"No payment now.",
+  fName:"Your name", fPhone:"WhatsApp number", ph:"10 digits", fBiz:"Your business",
+  biz:["Choose one","Waste collection agency","Housing society / RWA","Hotel / restaurant","Office / mall / institution","Other"],
+  fClients:"Number of clients", fStaff:"Number of workers", fMods:"Which modules do you need?",
+  fIntr:"Interested in the ₹999/month founding offer?", intr:["Yes","Maybe","No"],
+  fOk:"I'd like the {b} team to contact me on WhatsApp at this number.",
+  fine:"We use your number only to talk about this app. We never share it.",
+  eName:"Please enter your name.", ePhone:"Please enter a 10-digit WhatsApp number.", eBiz:"Please choose your business.", eOk:"Please tick the box so we can contact you on WhatsApp.",
+  doneH:"Thank you, you're on the list", doneP:"We'll message you on WhatsApp soon.",
+  wa:"One last step: <a>send us this message on WhatsApp</a> so we can reply right away.",
+  prev:"This is a preview: the form doesn't save anywhere yet. On the live page it goes to your WhatsApp or form sheet.",
+  foot:"Delhi NCR · Early access"
+},
+hi: {
+  navCta:"फाउंडिंग ऑफ़र", h1:"अपना कचरा कलेक्शन बिज़नेस एक ऐप से चलाइए।",
+  lead:"पिकअप रिकॉर्ड, GST बिल, स्टाफ़ की हाज़िरी और सैलरी, और रोज़ का हिसाब। कचरा कलेक्शन एजेंसियों के लिए बना, सब फ़ोन पर।",
+  cta:"अर्ली एक्सेस लीजिए", offer:"पहली 10 एजेंसियों के लिए <b>₹999/महीना</b>, 12 महीने तक यही दाम",
+  today:"आज के पिकअप", route:"सेक्टर 62 रूट", stats:["पिकअप","कचरा","स्टाफ़ मौजूद"],
+  pick:[["Green Valley Society","हो गया","फ़ोटो + वज़न"],["Hotel Sunrise","हो गया","गीला-सूखा अलग"],["Metro Mall","बाकी","पिकअप बाकी"]],
+  bills:"इस महीने के बिल", sample:"सैंपल स्क्रीन, असली डेटा नहीं",
+  probH:"रोज़ की तीन परेशानियाँ",
+  probs:[["सबूत कहाँ है?","क्लाइंट अब हर पिकअप का फ़ोटो और वज़न का सबूत माँगते हैं, सिर्फ़ रजिस्टर की एंट्री नहीं।"],["महीने के आख़िर का बिल","50 क्लाइंट के बिल हाथ से या Excel में बनाना, फिर हर पेमेंट के पीछे भागना।"],["स्टाफ़ का हिसाब","कौन आया, कौन नहीं, किसकी कितनी सैलरी बनती है, सब अलग रजिस्टर में।"]],
+  modH:"एक ऐप, पाँच काम",
+  mods:[["पिकअप लॉग","हर पिकअप का फ़ोटो, वज़न, समय और गीला-सूखा अलग। ड्राइवर फ़ोन से भरता है।"],["GST बिल","हर क्लाइंट का महीने का बिल WhatsApp पर भेजिए और पेमेंट ट्रैक कीजिए।"],["हाज़िरी और सैलरी","फ़ोन से हाज़िरी, महीने के आख़िर में सैलरी शीट तैयार।"],["हिसाब-किताब","कितना आया, कितना गया, डीज़ल और खर्चे, सब एक जगह।"],["क्लाइंट रिपोर्ट","बल्क वेस्ट जनरेटर क्लाइंट के लिए महीने की कचरा रिपोर्ट, एक क्लिक में।"]],
+  ruleDate:"1 अप्रैल 2026", ruleH:"कचरे के नए नियम लागू हो चुके हैं",
+  rule1:"ठोस अपशिष्ट प्रबंधन नियम 2026 के तहत बड़ी सोसाइटी, होटल, मॉल और ऑफ़िस बल्क वेस्ट जनरेटर हैं। उन्हें सिर्फ़ रजिस्टर्ड एजेंसी से काम कराना है और अपने कचरे का हिसाब रखना है।",
+  rule2:"यानी आपके क्लाइंट हर पिकअप का सबूत माँगेंगे। {b} से आप हर क्लाइंट को महीने की रिपोर्ट एक क्लिक में भेज सकते हैं।",
+  priceH:"सीधा दाम, कोई सेटअप फ़ीस नहीं", per:"/महीना",
+  prices:[["फाउंडिंग ऑफ़र","₹999","पहली 10 एजेंसियाँ, 12 महीने तक यही दाम",["पाँचों काम","सेटअप में हम खुद मदद करेंगे","आपके सुझाव से फ़ीचर बनेंगे"]],["स्टार्टर","₹1,499","25 वर्कर और 100 क्लाइंट तक",["पाँचों काम","WhatsApp पर बिल","फ़ोन और वेब दोनों"]],["ग्रोथ","₹1,999","बड़े काम के लिए",["स्टार्टर का सब कुछ","ज़्यादा वर्कर और क्लाइंट","कई रूट और सुपरवाइज़र"]]],
+  formH:"अर्ली एक्सेस के लिए नाम लिखिए", formP:"हम यह ऐप पहली 10 एजेंसियों के साथ मिलकर बना रहे हैं। फ़ॉर्म भरने के बाद हम WhatsApp पर 15 मिनट की बात के लिए समय पूछेंगे।", formP2:"अभी कोई पेमेंट नहीं।",
+  fName:"आपका नाम", fPhone:"WhatsApp नंबर", ph:"10 अंक", fBiz:"आपका काम",
+  biz:["चुनिए","कचरा कलेक्शन एजेंसी","हाउसिंग सोसाइटी / RWA","होटल / रेस्टोरेंट","ऑफ़िस / मॉल / संस्थान","कुछ और"],
+  fClients:"कितने क्लाइंट?", fStaff:"कितने वर्कर?", fMods:"कौन से काम चाहिए?",
+  fIntr:"₹999/महीना फाउंडिंग ऑफ़र में रुचि है?", intr:["हाँ","शायद","नहीं"],
+  fOk:"मैं चाहता/चाहती हूँ कि {b} टीम इस नंबर पर WhatsApp से मुझसे बात करे।",
+  fine:"आपका नंबर सिर्फ़ इस ऐप के बारे में बात करने के लिए इस्तेमाल होगा। किसी और को नहीं दिया जाएगा।",
+  eName:"अपना नाम लिखिए।", ePhone:"10 अंकों का WhatsApp नंबर लिखिए।", eBiz:"अपना काम चुनिए।", eOk:"WhatsApp पर बात के लिए बॉक्स पर टिक कीजिए।",
+  doneH:"शुक्रिया, आपका नाम लिस्ट में है", doneP:"हम जल्द WhatsApp पर मैसेज करेंगे।",
+  wa:"एक आख़िरी कदम: <a>यह मैसेज WhatsApp पर भेजिए</a> ताकि हम तुरंत जवाब दे सकें।",
+  prev:"यह प्रीव्यू है: फ़ॉर्म अभी कहीं सेव नहीं होता। असली पेज पर यह आपके WhatsApp या फ़ॉर्म शीट पर जाएगा।",
+  foot:"दिल्ली NCR · अर्ली एक्सेस"
+}};
+const EN = T.en;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const B = esc(CONFIG.brand);
+const fill = s => s.split("{b}").join(B);
+const ico = c => `<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="${c}"/><path d="M12 21l6 6 10-13" fill="none" stroke="#0a3d24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const icoC = ["#3fae6a","#f6c90e","#bfe5c9","#f6c90e","#3fae6a"];
+let L = "en";
+
+function render(lang){
+  L = lang; const t = T[lang];
+  document.documentElement.lang = lang === "hi" ? "hi" : "en";
+  $("#l-en").setAttribute("aria-pressed", lang === "en");
+  $("#l-hi").setAttribute("aria-pressed", lang === "hi");
+  document.querySelectorAll("[data-k]").forEach(e => {
+    const v = fill(t[e.dataset.k] || "");
+    if (e.dataset.h) e.innerHTML = v; else e.innerHTML = v;
+  });
+  document.querySelectorAll(".brand").forEach(e => e.textContent = CONFIG.brand);
+  $("#phone").placeholder = t.ph;
+  $("#stats").innerHTML = [["38",t.stats[0]],["1.2 t",t.stats[1]],["11/12",t.stats[2]]].map(s => `<div class="stat"><b>${s[0]}</b><small>${s[1]}</small></div>`).join("");
+  $("#pick").innerHTML = t.pick.map((p,i) => `<div class="row"><span>${p[0]}</span><span class="w">${["420 kg","180 kg","—"][i]}</span><div class="m"><span class="tag ${i<2?"ok":"due"}">${p[1]}</span><span class="tag">${p[2]}</span></div></div>`).join("");
+  $("#probs").innerHTML = t.probs.map(p => `<div class="prob"><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join("");
+  $("#mods").innerHTML = t.mods.map((m,i) => `<div class="mod">${ico(icoC[i])}<h3>${m[0]}</h3><p>${m[1]}</p></div>`).join("");
+  $("#prices").innerHTML = t.prices.map((p,i) => `<div class="price${i?"":" hot"}"><span class="lbl">${p[0]}</span><span class="amt">${p[1]}<small>${t.per}</small></span><span>${p[2]}</span><ul>${p[3].map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
+  const sel = $("#biz"), cur = sel.value;
+  sel.innerHTML = t.biz.map((b,i) => `<option value="${i?esc(EN.biz[i]):""}">${b}</option>`).join("");
+  sel.value = cur;
+  const mk = [...document.querySelectorAll('input[name=mod]:checked')].map(x => x.value);
+  $("#modpick").innerHTML = t.mods.map((m,i) => `<label><input type="checkbox" name="mod" value="${esc(EN.mods[i][0])}"${mk.includes(EN.mods[i][0])?" checked":""}>${m[0]}</label>`).join("");
+  const ik = (document.querySelector('input[name=intr]:checked') || {}).value;
+  $("#intr").innerHTML = t.intr.map((v,i) => `<label><input type="radio" name="intr" value="${EN.intr[i]}"${ik===EN.intr[i]?" checked":""}>${v}</label>`).join("");
+  $("#err").textContent = "";
+  try { localStorage.setItem("kk-lang", lang); } catch (x) {}
+}
+
+$("#l-en").addEventListener("click", () => render("en"));
+$("#l-hi").addEventListener("click", () => render("hi"));
+let start = "en"; try { start = localStorage.getItem("kk-lang") === "hi" ? "hi" : "en"; } catch (x) {}
+render(start);
+
+$("#f").addEventListener("submit", async e => {
+  e.preventDefault();
+  const t = T[L];
+  const v = {
+    name: $("#name").value.trim(),
+    phone: $("#phone").value.replace(/\D/g, ""),
+    business: $("#biz").value,
+    clients: $("#clients").value,
+    workers: $("#staff").value,
+    modules: [...document.querySelectorAll('input[name=mod]:checked')].map(x => x.value).join(", "),
+    interest: (document.querySelector('input[name=intr]:checked') || {}).value || "",
+    language: L
+  };
+  const err = $("#err");
+  if (!v.name) { err.textContent = t.eName; $("#name").focus(); return; }
+  if (v.phone.length < 10) { err.textContent = t.ePhone; $("#phone").focus(); return; }
+  if (!v.business) { err.textContent = t.eBiz; $("#biz").focus(); return; }
+  if (!$("#ok").checked) { err.textContent = t.eOk; $("#ok").focus(); return; }
+  err.textContent = "";
+  let sent = false;
+  if (CONFIG.endpoint) {
+    try { await fetch(CONFIG.endpoint, {method:"POST", mode:"no-cors", body: new URLSearchParams(v)}); sent = true; } catch (x) {}
+  }
+  $("#f").style.display = "none";
+  $("#done").style.display = "block";
+  const msg = $("#donemsg");
+  if (CONFIG.whatsapp) {
+    const text = `Hi, I'm ${v.name} (${v.business}). I'd like early access to ${CONFIG.brand}. Clients: ${v.clients||"-"}, workers: ${v.workers||"-"}. Modules: ${v.modules||"-"}. Founding offer: ${v.interest||"-"}.`;
+    msg.innerHTML = t.wa.replace("<a>", `<a href="https://wa.me/${esc(CONFIG.whatsapp.replace(/\D/g,""))}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">`);
+  } else if (sent) {
+    msg.textContent = t.doneP;
+  } else {
+    msg.textContent = t.prev;
+  }
+});
+}
+</script>
+</body>
+</html>
