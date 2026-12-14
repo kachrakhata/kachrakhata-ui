@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KachraKhata landing page</title>
-<meta name="claude:search" content="A landing page for a waste collection agency software idea, in English with a Hindi switch, showing a sample app screen, problem lines, five modules, pricing with a founding offer and an early-access sign-up form. Green, yellow and off-white colours, like a startup product page or pre-launch waitlist.">
+<meta name="claude:search" content="A landing page for a waste collection agency software idea, in English with a Hindi switch, showing a sample app screen, problem lines, five modules, a list of what every agency gets and an early-access sign-up form. Green, yellow and off-white colours, like a startup product page or pre-launch waitlist.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%230a3d24%22/%3E%3Cpath%20d%3D%22M14%2050C14%2028%2028%2014%2050%2014C50%2036%2036%2050%2014%2050Z%22%20fill%3D%22%23f6c90e%22/%3E%3Cpath%20d%3D%22M17%2047L44%2020M25%2039H35M31%2033H41%22%20fill%3D%22none%22%20stroke%3D%22%230a3d24%22%20stroke-width%3D%223.3%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
@@ -70,14 +70,11 @@ section{padding:56px 0}
 .big{font:800 clamp(40px,7vw,72px)/1 "Red Hat Display","Mukta",sans-serif;color:var(--yel)}
 .rule p{color:#dbeadf}
 .rule p+p{margin-top:10px}
-.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:10px}
-.price{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px}
-.price.hot{background:var(--yel);color:#13251b;border-color:var(--yel)}
-.price .amt{font:800 40px/1 "Red Hat Display",sans-serif}
-.price .amt small{font-size:16px;font-weight:500}
-.price ul{margin:6px 0 0;padding-left:18px}
-.price .lbl{font-weight:700;font-size:14px;color:var(--green)}
-.price.hot .lbl{color:var(--deep)}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:10px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.feat h3{color:var(--green)}
+.feat p{color:var(--mute);margin-top:8px}
+.featnote{margin-top:22px;font-size:17px}
 .formband{background:var(--deep);color:var(--cream)}
 .formband .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:36px;align-items:start}
 .formband .intro p{margin-top:10px;color:#cfe0d4}
@@ -98,13 +95,13 @@ input[type=text],input[type=tel],input[type=number],select{width:100%;min-height
 .done a{color:var(--green);font-weight:700}
 .fine{font-size:13px;color:var(--mute)}
 footer{padding:28px 0 40px;color:var(--mute);font-size:14px}footer .wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.fmk{width:22px;height:22px}
-@media(max-width:860px){.hero .wrap,.rule .wrap,.formband .wrap{grid-template-columns:minmax(0,1fr)}.probs,.prices{grid-template-columns:minmax(0,1fr)}.hero{padding-top:28px}}
+@media(max-width:860px){.hero .wrap,.rule .wrap,.formband .wrap{grid-template-columns:minmax(0,1fr)}.probs,.feats{grid-template-columns:minmax(0,1fr)}.hero{padding-top:28px}}
 @media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}.navcta{display:none}}
 </style>
 </head>
 <body>
 <nav><div class="wrap"><div class="logo"><svg class="mk" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#f6c90e"/><path d="M14 50C14 28 28 14 50 14C50 36 36 50 14 50Z" fill="#0a3d24"/><path d="M17 47L44 20M25 39H35M31 33H41" fill="none" stroke="#f6c90e" stroke-width="3.3" stroke-linecap="round"/></svg><span class="wm"><span>Kachra</span><b>Khata</b></span></div>
-<div class="navr"><div class="lang" role="group" aria-label="Language"><button type="button" id="l-en" aria-pressed="true">EN</button><button type="button" id="l-hi" aria-pressed="false">हिं</button></div><a class="btn navcta" href="#join" data-k="navCta">Founding offer</a></div></div></nav>
+<div class="navr"><div class="lang" role="group" aria-label="Language"><button type="button" id="l-en" aria-pressed="true">EN</button><button type="button" id="l-hi" aria-pressed="false">हिं</button></div><a class="btn navcta" href="#join" data-k="navCta">Book a demo</a></div></div></nav>
 
 <header class="hero"><div class="wrap">
   <div>
@@ -130,7 +127,7 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:14px}footer .wrap{display
   <div><h2 data-k="ruleH"></h2><p data-k="rule1"></p><p data-k="rule2"></p></div>
 </div></section>
 
-<section><div class="wrap"><h2 data-k="priceH"></h2><div class="prices" id="prices"></div></div></section>
+<section><div class="wrap"><h2 data-k="featH"></h2><div class="feats" id="feats"></div><p class="featnote" data-k="featNote"></p></div></section>
 
 <section class="formband" id="join"><div class="wrap">
   <div class="intro"><h2 data-k="formH"></h2><p data-k="formP"></p><p data-k="formP2"></p></div>
@@ -169,9 +166,9 @@ const CONFIG = {
 
 const T = {
 en: {
-  navCta:"Founding offer", h1:"Run your waste collection business from one app.",
+  navCta:"Book a demo", h1:"Run your waste collection business from one app.",
   lead:"Pickup records, GST invoices, staff attendance and payroll, and your daily accounts. Built for waste collection agencies, all on your phone.",
-  cta:"Get early access", offer:"First 10 agencies: <b>₹999/month</b>, locked for 12 months",
+  cta:"Get early access", offer:"Free <b>15-minute demo</b> on WhatsApp",
   today:"Today's pickups", route:"Sector 62 route", stats:["pickups","collected","staff present"],
   pick:[["Green Valley Society","Done","Photo + weight"],["Hotel Sunrise","Done","Wet & dry separated"],["Metro Mall","Pending","Pickup due"]],
   bills:"Invoices this month", sample:"Sample screen, not real data",
@@ -182,13 +179,14 @@ en: {
   ruleDate:"1 April 2026", ruleH:"New solid waste rules are in force",
   rule1:"Under the Solid Waste Management Rules 2026, large housing societies, hotels, malls and offices are bulk waste generators. They must work only with registered agencies and keep records of their waste.",
   rule2:"So your clients will ask for proof of every pickup. With {b}, you can send each client a monthly report in one click.",
-  priceH:"Simple pricing, no setup fee", per:"/month",
-  prices:[["Founding offer","₹999","First 10 agencies, price locked for 12 months",["All five modules","We help you set up","Your feedback shapes the product"]],["Starter","₹1,499","Up to 25 workers and 100 clients",["All five modules","Invoices on WhatsApp","Phone and web"]],["Growth","₹1,999","For larger operations",["Everything in Starter","More workers and clients","Multiple routes and supervisors"]]],
+  featH:"Built around how your agency works",
+  feats:[["Any team size","Add as many workers, clients, routes and supervisors as you need."],["WhatsApp first","Invoices, payment reminders and client reports go out on WhatsApp."],["Works on any phone","Android app and web. Pickups save even when the network is weak."],["Set up with you","We load your client list and routes with you, so you start on day one."],["Hindi and English","Every screen in both languages, for owners, supervisors and drivers."],["Your data stays yours","Export your pickups, bills and salary sheets to Excel any time."]],
+  featNote:"Every agency works differently. Tell us what you need, and we'll set {b} up to fit your business.",
   formH:"Join early access", formP:"We're building this app with our first 10 agencies. After you sign up, we'll message you on WhatsApp to set up a 15-minute call.", formP2:"No payment now.",
   fName:"Your name", fPhone:"WhatsApp number", ph:"10 digits", fBiz:"Your business",
   biz:["Choose one","Waste collection agency","Housing society / RWA","Hotel / restaurant","Office / mall / institution","Other"],
   fClients:"Number of clients", fStaff:"Number of workers", fMods:"Which modules do you need?",
-  fIntr:"Interested in the ₹999/month founding offer?", intr:["Yes","Maybe","No"],
+  fIntr:"Would you like a free demo?", intr:["Yes","Later","No"],
   fOk:"I'd like the {b} team to contact me on WhatsApp at this number.",
   fine:"We use your number only to talk about this app. We never share it.",
   eName:"Please enter your name.", ePhone:"Please enter a 10-digit WhatsApp number.", eBiz:"Please choose your business.", eOk:"Please tick the box so we can contact you on WhatsApp.",
@@ -198,9 +196,9 @@ en: {
   foot:"Delhi NCR · Early access"
 },
 hi: {
-  navCta:"फाउंडिंग ऑफ़र", h1:"अपना कचरा कलेक्शन बिज़नेस एक ऐप से चलाइए।",
+  navCta:"डेमो बुक करें", h1:"अपना कचरा कलेक्शन बिज़नेस एक ऐप से चलाइए।",
   lead:"पिकअप रिकॉर्ड, GST बिल, स्टाफ़ की हाज़िरी और सैलरी, और रोज़ का हिसाब। कचरा कलेक्शन एजेंसियों के लिए बना, सब फ़ोन पर।",
-  cta:"अर्ली एक्सेस लीजिए", offer:"पहली 10 एजेंसियों के लिए <b>₹999/महीना</b>, 12 महीने तक यही दाम",
+  cta:"अर्ली एक्सेस लीजिए", offer:"WhatsApp पर <b>15 मिनट का फ़्री डेमो</b>",
   today:"आज के पिकअप", route:"सेक्टर 62 रूट", stats:["पिकअप","कचरा","स्टाफ़ मौजूद"],
   pick:[["Green Valley Society","हो गया","फ़ोटो + वज़न"],["Hotel Sunrise","हो गया","गीला-सूखा अलग"],["Metro Mall","बाकी","पिकअप बाकी"]],
   bills:"इस महीने के बिल", sample:"सैंपल स्क्रीन, असली डेटा नहीं",
@@ -211,13 +209,14 @@ hi: {
   ruleDate:"1 अप्रैल 2026", ruleH:"कचरे के नए नियम लागू हो चुके हैं",
   rule1:"ठोस अपशिष्ट प्रबंधन नियम 2026 के तहत बड़ी सोसाइटी, होटल, मॉल और ऑफ़िस बल्क वेस्ट जनरेटर हैं। उन्हें सिर्फ़ रजिस्टर्ड एजेंसी से काम कराना है और अपने कचरे का हिसाब रखना है।",
   rule2:"यानी आपके क्लाइंट हर पिकअप का सबूत माँगेंगे। {b} से आप हर क्लाइंट को महीने की रिपोर्ट एक क्लिक में भेज सकते हैं।",
-  priceH:"सीधा दाम, कोई सेटअप फ़ीस नहीं", per:"/महीना",
-  prices:[["फाउंडिंग ऑफ़र","₹999","पहली 10 एजेंसियाँ, 12 महीने तक यही दाम",["पाँचों काम","सेटअप में हम खुद मदद करेंगे","आपके सुझाव से फ़ीचर बनेंगे"]],["स्टार्टर","₹1,499","25 वर्कर और 100 क्लाइंट तक",["पाँचों काम","WhatsApp पर बिल","फ़ोन और वेब दोनों"]],["ग्रोथ","₹1,999","बड़े काम के लिए",["स्टार्टर का सब कुछ","ज़्यादा वर्कर और क्लाइंट","कई रूट और सुपरवाइज़र"]]],
+  featH:"आपकी एजेंसी के काम के हिसाब से बना",
+  feats:[["टीम कितनी भी बड़ी हो","जितने चाहें उतने वर्कर, क्लाइंट, रूट और सुपरवाइज़र जोड़िए।"],["सब कुछ WhatsApp पर","बिल, पेमेंट रिमाइंडर और क्लाइंट रिपोर्ट WhatsApp पर जाते हैं।"],["हर फ़ोन पर चलता है","Android ऐप और वेब। नेटवर्क कमज़ोर हो तब भी पिकअप सेव होते हैं।"],["सेटअप हम साथ करेंगे","आपकी क्लाइंट लिस्ट और रूट हम आपके साथ डालेंगे, ताकि पहले दिन से काम शुरू हो।"],["हिंदी और इंग्लिश","हर स्क्रीन दोनों भाषाओं में, मालिक, सुपरवाइज़र और ड्राइवर सबके लिए।"],["आपका डेटा आपका","पिकअप, बिल और सैलरी शीट कभी भी Excel में निकालिए।"]],
+  featNote:"हर एजेंसी का काम अलग होता है। बताइए आपको क्या चाहिए, हम {b} को आपके बिज़नेस के हिसाब से सेट करेंगे।",
   formH:"अर्ली एक्सेस के लिए नाम लिखिए", formP:"हम यह ऐप पहली 10 एजेंसियों के साथ मिलकर बना रहे हैं। फ़ॉर्म भरने के बाद हम WhatsApp पर 15 मिनट की बात के लिए समय पूछेंगे।", formP2:"अभी कोई पेमेंट नहीं।",
   fName:"आपका नाम", fPhone:"WhatsApp नंबर", ph:"10 अंक", fBiz:"आपका काम",
   biz:["चुनिए","कचरा कलेक्शन एजेंसी","हाउसिंग सोसाइटी / RWA","होटल / रेस्टोरेंट","ऑफ़िस / मॉल / संस्थान","कुछ और"],
   fClients:"कितने क्लाइंट?", fStaff:"कितने वर्कर?", fMods:"कौन से काम चाहिए?",
-  fIntr:"₹999/महीना फाउंडिंग ऑफ़र में रुचि है?", intr:["हाँ","शायद","नहीं"],
+  fIntr:"फ़्री डेमो चाहिए?", intr:["हाँ","बाद में","नहीं"],
   fOk:"मैं चाहता/चाहती हूँ कि {b} टीम इस नंबर पर WhatsApp से मुझसे बात करे।",
   fine:"आपका नंबर सिर्फ़ इस ऐप के बारे में बात करने के लिए इस्तेमाल होगा। किसी और को नहीं दिया जाएगा।",
   eName:"अपना नाम लिखिए।", ePhone:"10 अंकों का WhatsApp नंबर लिखिए।", eBiz:"अपना काम चुनिए।", eOk:"WhatsApp पर बात के लिए बॉक्स पर टिक कीजिए।",
@@ -250,7 +249,7 @@ function render(lang){
   $("#pick").innerHTML = t.pick.map((p,i) => `<div class="row"><span>${p[0]}</span><span class="w">${["420 kg","180 kg","—"][i]}</span><div class="m"><span class="tag ${i<2?"ok":"due"}">${p[1]}</span><span class="tag">${p[2]}</span></div></div>`).join("");
   $("#probs").innerHTML = t.probs.map(p => `<div class="prob"><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join("");
   $("#mods").innerHTML = t.mods.map((m,i) => `<div class="mod">${ico(icoC[i])}<h3>${m[0]}</h3><p>${m[1]}</p></div>`).join("");
-  $("#prices").innerHTML = t.prices.map((p,i) => `<div class="price${i?"":" hot"}"><span class="lbl">${p[0]}</span><span class="amt">${p[1]}<small>${t.per}</small></span><span>${p[2]}</span><ul>${p[3].map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
+  $("#feats").innerHTML = t.feats.map(f => `<div class="feat"><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join("");
   const sel = $("#biz"), cur = sel.value;
   sel.innerHTML = t.biz.map((b,i) => `<option value="${i?esc(EN.biz[i]):""}">${b}</option>`).join("");
   sel.value = cur;
@@ -294,7 +293,7 @@ $("#f").addEventListener("submit", async e => {
   $("#done").style.display = "block";
   const msg = $("#donemsg");
   if (CONFIG.whatsapp) {
-    const text = `Hi, I'm ${v.name} (${v.business}). I'd like early access to ${CONFIG.brand}. Clients: ${v.clients||"-"}, workers: ${v.workers||"-"}. Modules: ${v.modules||"-"}. Founding offer: ${v.interest||"-"}.`;
+    const text = `Hi, I'm ${v.name} (${v.business}). I'd like early access to ${CONFIG.brand}. Clients: ${v.clients||"-"}, workers: ${v.workers||"-"}. Modules: ${v.modules||"-"}. Demo: ${v.interest||"-"}.`;
     msg.innerHTML = t.wa.replace("<a>", `<a href="https://wa.me/${esc(CONFIG.whatsapp.replace(/\D/g,""))}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">`);
   } else if (sent) {
     msg.textContent = t.doneP;
